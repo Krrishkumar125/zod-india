@@ -6,13 +6,17 @@ import {
   formatMobile,
   groupIndian,
   isValidAadhaar,
+  isValidCIN,
   isValidDIN,
   isValidGSTIN,
   isValidIFSC,
   isValidMobile,
   isValidPAN,
   isValidPincode,
+  isValidTAN,
   isValidUPI,
+  isValidUdyam,
+  isValidVehicleNumber,
   maskMobile,
   maskPAN,
   parseIFSC,
@@ -123,6 +127,10 @@ describe('testing fakers', () => {
       expect(isValidPincode(fake.fakePincode())).toBe(true);
       expect(isValidIFSC(fake.fakeIFSC())).toBe(true);
       expect(isValidUPI(fake.fakeUPI())).toBe(true);
+      expect(isValidCIN(fake.fakeCIN())).toBe(true);
+      expect(isValidTAN(fake.fakeTAN())).toBe(true);
+      expect(isValidUdyam(fake.fakeUdyam())).toBe(true);
+      expect(isValidVehicleNumber(fake.fakeVehicleNumber())).toBe(true);
     }
   });
 
@@ -136,5 +144,35 @@ describe('testing fakers', () => {
     expect(a.ifsc('SBIN').startsWith('SBIN0')).toBe(true);
     expect(a.din()).toMatch(/^\d{8}$/);
     expect(a.din()).toHaveLength(8);
+    const c = fake.createFaker(fake.seededRandom(42));
+    const d = fake.createFaker(fake.seededRandom(42));
+    const cin = c.cin('MH');
+    expect(cin).toBe(d.cin('MH'));
+    expect(cin.slice(6, 8)).toBe('MH');
+    expect(c.tan()).toBe(d.tan());
+    const udyam = c.udyam('DL');
+    expect(udyam).toBe(d.udyam('DL'));
+    expect(udyam.startsWith('UDYAM-DL-')).toBe(true);
+    const vehicle = c.vehicleNumber('KA');
+    expect(vehicle).toBe(d.vehicleNumber('KA'));
+    expect(vehicle.startsWith('KA')).toBe(true);
+  });
+
+  it('produces varied values across seeds and batches for CIN, TAN, Udyam and vehicle numbers', () => {
+    const f1 = fake.createFaker(fake.seededRandom(7));
+    const f2 = fake.createFaker(fake.seededRandom(99));
+    expect(f1.cin()).not.toBe(f2.cin());
+    expect(f1.tan()).not.toBe(f2.tan());
+    expect(f1.udyam()).not.toBe(f2.udyam());
+    expect(f1.vehicleNumber()).not.toBe(f2.vehicleNumber());
+
+    const cins = new Set(Array.from({ length: 25 }, () => f1.cin()));
+    const tans = new Set(Array.from({ length: 25 }, () => f1.tan()));
+    const udyams = new Set(Array.from({ length: 25 }, () => f1.udyam()));
+    const vehicles = new Set(Array.from({ length: 25 }, () => f1.vehicleNumber()));
+    expect(cins.size).toBe(25);
+    expect(tans.size).toBe(25);
+    expect(udyams.size).toBe(25);
+    expect(vehicles.size).toBe(25);
   });
 });

@@ -177,6 +177,10 @@ import {
   fakePAN,
   fakeAadhaar,
   fakeDIN,
+  fakeCIN,
+  fakeTAN,
+  fakeUdyam,
+  fakeVehicleNumber,
   createFaker,
   seededRandom,
 } from 'zod-india/testing';
@@ -184,6 +188,10 @@ import {
 fakeGSTIN(); // random, checksum-valid, e.g. '07ABCCD1234E1Z5'
 fakeGSTIN('27'); // Maharashtra
 fakeDIN(); // synthetic 8-digit DIN-format value
+fakeCIN('MH'); // Maharashtra CIN
+fakeTAN(); // synthetic TAN
+fakeUdyam('DL'); // Delhi Udyam number
+fakeVehicleNumber('KA'); // Karnataka registration number
 const f = createFaker(seededRandom(42)); // reproducible fixtures for snapshots
 f.aadhaar(); // passes Verhoeff
 f.din(); // synthetic 8-digit DIN-format value
