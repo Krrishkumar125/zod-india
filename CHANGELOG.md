@@ -1,5 +1,12 @@
 # zod-india
 
+## 0.7.0
+
+### Minor Changes
+
+- 395d2f6: Add format-only validation for eight-digit Director Identification Numbers (DINs). Thanks @JANANI-RS06 (#12).
+- da5dfad: Add testing fakers for CIN, TAN, Udyam and vehicle numbers (`fakeCIN`, `fakeTAN`, `fakeUdyam`, `fakeVehicleNumber` and matching `createFaker()` methods).
+
 ## 0.6.0
 
 ### Minor Changes

@@ -1,6 +1,6 @@
 {
   "name": "zod-india",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Zod schemas for Indian formats: GSTIN, PAN, Aadhaar, IFSC, UPI, driving licence, passport. Checksums, ₹ lakh/crore.",
   "license": "MIT",
   "author": "Krrish Kumar (https://github.com/Krrishkumar125)",
