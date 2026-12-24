@@ -498,3 +498,18 @@ export function parseDrivingLicence(
 export function isValidDrivingLicence(value: string): boolean {
   return normalizeDrivingLicence(value) === value && parseDrivingLicence(value) !== undefined;
 }
+
+// ---------------------------------------------------------------------------
+// Director Identification Number (DIN)
+// ---------------------------------------------------------------------------
+
+/** Normalise a DIN by removing whitespace and hyphens. */
+export const normalizeDIN = (value: string): string => value.replace(/[\s-]+/g, '');
+
+/**
+ * Validate an Indian Director Identification Number.
+ * Eight digits only. Format check; this does not verify issuance by the MCA.
+ */
+export function isValidDIN(value: string): boolean {
+  return /^\d{8}$/.test(value);
+}
