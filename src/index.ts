@@ -4,6 +4,7 @@ import {
   isValidAadhaar,
   isValidCIN,
   isValidDrivingLicence,
+  isValidDIN,
   isValidGSTIN,
   isValidIFSC,
   isValidMobile,
@@ -18,6 +19,7 @@ import {
   normalizeAadhaar,
   normalizeCIN,
   normalizeDrivingLicence,
+  normalizeDIN,
   normalizeGSTIN,
   normalizeIFSC,
   normalizeMobile,
@@ -145,3 +147,6 @@ export function gstinMatchesPANRefinement(options: GSTINMatchesPANOptions = {}) 
     if (!gstinMatchesPAN(gstin, pan)) ctx.addIssue({ code: 'custom', message, path: [gstinKey] });
   };
 }
+/** Director Identification Number schema: 8-digit numeric structure. */
+export const zDIN = (options?: SchemaOptions) =>
+  build(isValidDIN, normalizeDIN, 'Invalid DIN', options);
